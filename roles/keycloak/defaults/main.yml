@@ -1,0 +1,19 @@
+---
+# These are fallback values
+# They get overridden by anything in vars.yml
+
+realm_name: "myrealm"
+realm_display_name: "My Realm"
+realm_enabled: true
+realm_login_theme: "keycloak"
+realm_token_lifespan: 300
+
+client_id: "myclient"
+client_name: "My Client"
+client_description: "OIDC Client"
+client_protocol: "openid-connect"
+client_public: true
+client_redirect_uris:
+  - "https://app.example.com/*"
+client_web_origins:
+  - "https://app.example.com"

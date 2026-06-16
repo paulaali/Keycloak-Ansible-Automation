@@ -1,0 +1,16 @@
+---
+# Keycloak connection
+keycloak_url: "http://localhost:8080"
+
+# Realm settings
+realm_name: "myrealm"
+realm_display_name: "My Realm"
+realm_token_lifespan: 300
+
+# Client settings
+client_id: "myclient"
+client_name: "My Client"
+client_redirect_uris:
+  - "http://localhost:3000/*"
+client_web_origins:
+  - "http://localhost:3000"

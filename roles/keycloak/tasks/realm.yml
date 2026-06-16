@@ -1,0 +1,35 @@
+---
+# Get access token
+- name: Get Keycloak access token
+  uri:
+    url: "{{ keycloak_url }}/realms/master/protocol/openid-connect/token"
+    method: POST
+    body_format: form-urlencoded
+    body:
+      client_id: admin-cli
+      username: "{{ keycloak_admin_user }}"
+      password: "{{ keycloak_admin_password }}"
+      grant_type: password
+    status_code: 200
+  register: token_response
+
+# Create realm using the token
+- name: Create or update realm
+  uri:
+    url: "{{ keycloak_url }}/admin/realms"
+    method: POST
+    headers:
+      Authorization: "Bearer {{ token_response.json.access_token }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      id: "{{ realm_name }}"
+      realm: "{{ realm_name }}"
+      displayName: "{{ realm_display_name }}"
+      enabled: "{{ realm_enabled }}"
+    status_code: [201, 409]
+  register: realm_result
+
+- name: Show realm result
+  debug:
+    msg: "Realm '{{ realm_name }}' created successfully"

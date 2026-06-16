@@ -1,0 +1,5 @@
+---
+# Entry point - runs realm first, then client
+
+- import_tasks: realm.yml
+- import_tasks: client.yml
