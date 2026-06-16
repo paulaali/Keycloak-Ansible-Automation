@@ -5,7 +5,7 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
 
-> Automated provisioning and management of a Keycloak IAM instance using Ansible — including realms and clients.
+> Automated provisioning and management of a Keycloak IAM instance using Ansible, including realms and clients.
 
 ---
 
