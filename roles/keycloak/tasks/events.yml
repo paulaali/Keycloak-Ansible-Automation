@@ -1,0 +1,35 @@
+---
+# Enable Keycloak Built-in Event Logging
+
+- name: Get Keycloak access token
+  uri:
+    url: "{{ keycloak_url }}/realms/master/protocol/openid-connect/token"
+    method: POST
+    body_format: form-urlencoded
+    body:
+      client_id: admin-cli
+      username: "{{ keycloak_admin_user }}"
+      password: "{{ keycloak_admin_password }}"
+      grant_type: password
+    status_code: 200
+  register: token_response
+
+- name: Enable event logging on realm
+  uri:
+    url: "{{ keycloak_url }}/admin/realms/{{ realm_name }}/events/config"
+    method: PUT
+    headers:
+      Authorization: "Bearer {{ token_response.json.access_token }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      eventsEnabled: true
+      eventsExpiration: 2592000
+      adminEventsEnabled: true
+      adminEventsDetailsEnabled: true
+      enabledEventTypes: []
+    status_code: 204
+
+- name: Show events result
+  debug:
+    msg: "Event logging enabled on realm '{{ realm_name }}'"
